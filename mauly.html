@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>I'm Sorry Bilaai❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------- RESET ---------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+/* ---------- BACKGROUND IMAGE ---------- */
+/* YOUR IMAGE HERE */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url("./image.png") center center / cover no-repeat;
+  filter:brightness(1);
+  z-index:-2;
+}
+
+/* ---------- CONTENT ---------- */
+.container{
+  width:90%;
+  padding:20px;
+  animation:fadeIn 2s ease;
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:2.6rem;
+  margin-bottom:15px;
+}
+
+.message{
+  font-size:0.8rem;
+  line-height:1.7;
+  opacity:0;
+  animation:appear 3s forwards 1s;
+}
+
+/* ---------- BUTTON ---------- */
+button{
+  margin-top:28px;
+  border:none;
+  padding:14px 24px;
+  border-radius:30px;
+  background:#e3c8ff;
+  color:#3c0066;
+  font-weight:600;
+  font-size:1rem;
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+  transition:0.25s;
+}
+
+button:active{
+  transform:scale(0.9);
+}
+
+/* ---------- HEARTS ---------- */
+.heart{
+  position:absolute;
+  animation:float 4s linear forwards;
+  pointer-events:none;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(25px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes appear{
+  to{opacity:1;}
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-600px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>I'm Really Sorry Bilaai💜</h1>
+
+<p class="message">
+I never meant any of that , I was very anxious us samay, I can’t listen to any bad things, especially itni badi baat. Main apne aap ko explain bilkul nahi kar raha hoon .. it is what it is.
+
+I know aapko baat karne ka mann nahi hai. I did hurt you, and I am extremely sorry for that... my apologies.
+
+Ek aur baat… the thing you said kal , it won’t ever happen, but jis din yeh haath uth gaya, I would sever this arm of mine. And that, I mean it.
+
+</p>
+
+<button onclick="forgive()">Click me</button>
+
+</div>
+
+<script>
+
+/* button hearts */
+function forgive(){
+  createHearts(30);
+  alert("I am really sorry bilaai💜");
+}
+
+/* floating hearts */
+function createHearts(n){
+  for(let i=0;i<n;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💜";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0px";
+    h.style.fontSize=(18+Math.random()*22)+"px";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+
+/* touch hearts (mobile magic) */
+document.addEventListener("touchstart",(e)=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💜";
+
+  h.style.left=e.touches[0].clientX+"px";
+  h.style.top=e.touches[0].clientY+"px";
+  h.style.fontSize="22px";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),4000);
+});
+
+</script>
+
+</body>
+</html>
